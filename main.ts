@@ -22,6 +22,7 @@ function parseAddress(raw: unknown, index: number): Parsed {
 
 function validate(list: unknown): Parsed[] {
   if (!Array.isArray(list)) throw new Error("POSTS.json: posts must be an array");
+  if (list.length === 0) throw new Error("POSTS.json: at least one post is required");
   if (list.length > 4) throw new Error(`POSTS.json: ${list.length} posts, at most 4 allowed`);
   const parsed = list.map(parseAddress);
   const handles = new Set(parsed.map((p) => p.handle));
